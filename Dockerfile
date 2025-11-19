@@ -36,10 +36,10 @@ RUN rosdep update
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain 1.75.0 -y
 ENV PATH=/root/.cargo/bin:$PATH
 
-COPY src/docker/install_colcon_plugins.sh /
+COPY docker/install_colcon_plugins.sh /
 RUN ./install_colcon_plugins.sh
 
-COPY src/docker/rosidl_rust_setup.sh /
+COPY docker/rosidl_rust_setup.sh /
 RUN ./rosidl_rust_setup.sh
 
 # Create workspace directory
@@ -52,7 +52,7 @@ WORKDIR /workspace
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /root/.bashrc && \
     echo "if [ -f /workspace/install/setup.bash ]; then source /workspace/install/setup.bash; fi" >> /root/.bashrc
 
-COPY src/docker/rosidl_rust_entrypoint.sh /
+COPY docker/rosidl_rust_entrypoint.sh /
 ENTRYPOINT ["/rosidl_rust_entrypoint.sh"]
 # Set default command
 CMD ["/bin/bash"]
