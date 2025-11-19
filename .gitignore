@@ -1,0 +1,8 @@
+build/
+install/
+log/
+.vscode/
+.idea/
+.pytest_cache/
+.cargo/
+.cursor/
