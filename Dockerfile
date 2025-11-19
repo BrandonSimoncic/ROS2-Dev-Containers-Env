@@ -6,6 +6,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV ROS_DISTRO=jazzy
 ENV LANG=en_US.UTF-8
 ENV PYTHONIOENCODING=utf-8
+ENV TERM=xterm-256color
+ENV FORCE_COLOR=1
 
 # Update and install essential packages
 RUN apt-get update && apt-get install -y \
