@@ -8,13 +8,13 @@ This ROS 2 workspace contains packages for controlling a robot arm. Docker is us
 From the root of this workspace, run:
 ```bash
 cd robot_arm_workspace
-docker build --build-arg ROS_DISTRO=jazzy -t ros2_rust_dev:jazzy -f Dockerfile .
+docker build --build-arg ROS_DISTRO=jazzy -t hands_dev:jazzy -f Dockerfile .
 ```
 
 ### 2. Run the Docker container
 Mount the current workspace to the container's /workspace directory:
 ```bash
-docker run -it -v $(pwd):/workspace ros2_rust_dev:jazzy
+docker run -it -v $(pwd):/workspace hands_dev:jazzy
 ```
 
 ### 3. Build the ROS packages

@@ -56,4 +56,4 @@ COPY src/docker/rosidl_rust_entrypoint.sh /
 ENTRYPOINT ["/rosidl_rust_entrypoint.sh"]
 # Set default command
 CMD ["/bin/bash"]
-
+RUN "Don't forget to source the setup.bash file!"
