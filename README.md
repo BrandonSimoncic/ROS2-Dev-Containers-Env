@@ -1,36 +1,46 @@
 # HANDS
 
-This ROS 2 workspace contains packages for controlling a robot arm. Docker is used to standardize the development environment.
+This ROS 2 workspace contains packages for controlling a robot arm. DevContainers are used to standardize the development environment.
 
-## Docker Workflow
+## Development Setup with VSCode and DevContainers
 
-### 1. Build the Docker image
-From the root of this workspace, run:
-```bash
-cd robot_arm_workspace
-docker build --build-arg ROS_DISTRO=jazzy -t hands_dev:jazzy -f Dockerfile .
-```
+### Prerequisites
+- [VSCode](https://code.visualstudio.com/)
+- [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) for VSCode
 
-### 2. Run the Docker container
-Mount the current workspace to the container's /workspace directory:
-```bash
-docker run -it -v $(pwd):/workspace hands_dev:jazzy
-```
+### Getting Started
 
-### 3. Build the ROS packages
-Inside the container, build all packages in the workspace:
-```bash
-colcon build
-```
+1. **Open the workspace in VSCode**
+   ```bash
+   code /path/to/Hands
+   ```
 
-### 4. (Optional) Clean build artifacts
-To completely rebuild from scratch:
-```bash
-rm -rf build/ install/ log/
-```
+2. **Open in DevContainer**
+   - When prompted, click "Reopen in Container" (or press `F1` and select "Dev Containers: Reopen in Container")
+   - VSCode will automatically build and start the container using the configuration in `.devcontainer/`
+   - The first time may take a few minutes as it builds the Docker image
+
+3. **Build the ROS packages**
+   Once inside the container, open a terminal in VSCode and run:
+   ```bash
+   colcon build
+   ```
+
+4. **(Optional) Clean build artifacts**
+   To completely rebuild from scratch:
+   ```bash
+   rm -rf build/ install/ log/
+   ```
 
 ### Next Steps
 After building, you can:
 - Source the setup file: `source install/setup.bash`
 - Run individual nodes
 - Develop additional packages
+
+### DevContainer Configuration
+The DevContainer setup includes:
+- ROS 2 Jazzy Desktop Full
+- Computer vision packages
+- Development tools (Rust, colcon plugins, etc.)
+- Automatic workspace mounting and environment setup
