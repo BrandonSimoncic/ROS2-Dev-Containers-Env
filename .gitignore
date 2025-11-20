@@ -6,3 +6,4 @@ log/
 .pytest_cache/
 .cargo/
 .cursor/
+.devcontainer/.env
