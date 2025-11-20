@@ -4,50 +4,20 @@ FROM ros:jazzy AS ros2_base
 # Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive
 ENV ROS_DISTRO=jazzy
-ENV LANG=en_US.UTF-8
-ENV PYTHONIOENCODING=utf-8
 ENV TERM=xterm-256color
 ENV FORCE_COLOR=1
 
-# Update and install essential packages
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    cmake \
-    git \
-    wget \
-    curl \
-    libclang-dev \
-    python3-pip \
-    python3-colcon-common-extensions \
-    python3-rosdep \
-    python3-vcstool \
-    python-is-python3 \
-    ros-${ROS_DISTRO}-ament-cmake \
-    ros-${ROS_DISTRO}-ament-cmake-clang-format \
-    ros-${ROS_DISTRO}-ament-lint \
-    vim \
-    tmux \
-    screen \
-    htop \
-    net-tools \
+# Install basic packages and set up locales
+RUN apt update -y && apt-get -y install --no-install-recommends locales gettext \
     && rm -rf /var/lib/apt/lists/*
+RUN locale-gen en_GB.UTF-8; update-locale LC_ALL=en_GB.UTF-8 LANG=en_GB.UTF-8
+ENV LANG en_GB.UTF-8
 
-# Initialize rosdep
-RUN rosdep update
-
-# Rust additions
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain 1.75.0 -y
-ENV PATH=/root/.cargo/bin:$PATH
-
-COPY docker/install_colcon_plugins.sh /
-RUN ./install_colcon_plugins.sh
-
-COPY docker/rosidl_rust_setup.sh /
-RUN ./rosidl_rust_setup.sh
-
-
-
-
+# Install apt packages
+COPY apt-base-packages /tmp/apt-base-packages
+RUN apt-get update && \
+    apt-get install -y $(cut -d# -f1 </tmp/apt-base-packages | envsubst) \
+    && rm -rf /var/lib/apt/lists/* /tmp/apt-base-packages
 
 ## Computer vision stage
 FROM ros2_base AS ros2_cv
@@ -91,21 +61,26 @@ RUN if getent group $GROUP_ID > /dev/null; then \
     && echo $USER_NAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USER_NAME \
     && chmod 0440 /etc/sudoers.d/$USER_NAME
 
+USER $USER_NAME
+# Rust additions
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain 1.75.0 -y
+ENV PATH=/root/.cargo/bin:$PATH
+
+COPY docker/install_colcon_plugins.sh /
+RUN ./install_colcon_plugins.sh
+
+COPY docker/rosidl_rust_setup.sh /
+RUN ./rosidl_rust_setup.sh
+
+RUN sudo rosdep update
+
 # Add user to video group to allow access to webcam
 RUN sudo usermod --append --groups video $USER_NAME
 
-RUN rosdep update
-
-
-# Create workspace directory
-RUN mkdir -p /workspace/src
-
-# Set working directory
-WORKDIR /workspace
-
-# Source ROS2 setup in bashrc
-RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /root/.bashrc && \
-    echo "if [ -f /workspace/install/setup.bash ]; then source /workspace/install/setup.bash; fi" >> /root/.bashrc
+# Add ROS2 and cargo to user's bashrc
+RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /home/$USER_NAME/.bashrc && \
+    echo "if [ -f /workspace/install/setup.bash ]; then source /workspace/install/setup.bash; fi" >> /home/$USER_NAME/.bashrc && \
+    echo "export PATH=\$HOME/.cargo/bin:\$PATH" >> /home/$USER_NAME/.bashrc
 
 COPY docker/rosidl_rust_entrypoint.sh /
 ENTRYPOINT ["/rosidl_rust_entrypoint.sh"]
