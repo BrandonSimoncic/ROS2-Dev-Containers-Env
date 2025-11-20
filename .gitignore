@@ -7,3 +7,6 @@ log/
 .cargo/
 .cursor/
 .devcontainer/.env
+workspaces/build/
+workspaces/install/
+workspaces/log/
