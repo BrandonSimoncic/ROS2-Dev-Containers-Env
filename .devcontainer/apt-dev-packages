@@ -29,11 +29,6 @@ ros-$ROS_DISTRO-joint-state-publisher
 ros-$ROS_DISTRO-joint-state-publisher-gui
 ros-$ROS_DISTRO-robot-state-publisher
 ros-$ROS_DISTRO-rviz2
-ros-$ROS_DISTRO-rviz2-imu-plugin
-ros-$ROS_DISTRO-rviz2-laser-plugin
-ros-$ROS_DISTRO-rviz2-map-plugin
-ros-$ROS_DISTRO-rviz2-point-cloud-plugin
-ros-$ROS_DISTRO-rviz2-robot-plugin
 vim
 tmux
 screen
