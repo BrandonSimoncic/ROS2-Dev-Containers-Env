@@ -63,7 +63,7 @@ RUN if getent group $GROUP_ID > /dev/null; then \
 
 USER $USER_NAME
 # Rust additions
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain 1.75.0 -y
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain 1.92.0 -y
 ENV PATH=/root/.cargo/bin:$PATH
 
 COPY docker/install_colcon_plugins.sh /
@@ -71,6 +71,7 @@ RUN ./install_colcon_plugins.sh
 
 COPY docker/rosidl_rust_setup.sh /
 RUN ./rosidl_rust_setup.sh
+
 
 RUN sudo rosdep update
 
@@ -81,6 +82,7 @@ RUN sudo usermod --append --groups video $USER_NAME
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /home/$USER_NAME/.bashrc && \
     echo "if [ -f /workspace/install/setup.bash ]; then source /workspace/install/setup.bash; fi" >> /home/$USER_NAME/.bashrc && \
     echo "export PATH=\$HOME/.cargo/bin:\$PATH" >> /home/$USER_NAME/.bashrc
+
 
 COPY docker/rosidl_rust_entrypoint.sh /
 ENTRYPOINT ["/rosidl_rust_entrypoint.sh"]

@@ -32,6 +32,13 @@ This ROS 2 workspace contains packages for controlling a robot arm. DevContainer
    rm -rf build/ install/ log/
    ```
 
+5. **Deps not installed**
+
+```bash
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+```
+
 ### Next Steps
 After building, you can:
 - Source the setup file: `source install/setup.bash`
