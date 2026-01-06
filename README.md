@@ -46,7 +46,7 @@ After building, you can:
 
 ### DevContainer Configuration
 The DevContainer setup includes:
-- ROS 2 Jazzy Desktop Full
+- ROS 2 Rolling Desktop Full
 - Computer vision packages
 - Development tools (Rust, colcon plugins, etc.)
 - Automatic workspace mounting and environment setup
