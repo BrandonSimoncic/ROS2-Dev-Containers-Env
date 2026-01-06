@@ -1,6 +1,5 @@
-# HANDS
 
-This ROS 2 workspace contains packages for controlling a robot arm. DevContainers are used to standardize the development environment.
+This ROS 2 workspace contains packages for running containerized robotics environments. DevContainers are used to standardize the development environment. 
 
 ## Development Setup with VSCode and DevContainers
 
