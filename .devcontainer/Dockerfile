@@ -62,9 +62,16 @@ RUN if getent group $GROUP_ID > /dev/null; then \
     && chmod 0440 /etc/sudoers.d/$USER_NAME
 
 USER $USER_NAME
+# Rust additions
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain 1.92.0 -y
+ENV PATH=/root/.cargo/bin:$PATH
+
+
+COPY docker/install_colcon_plugins.sh /
+RUN ./install_colcon_plugins.sh
+
 
 RUN sudo rosdep update
-
 # Add user to video group to allow access to webcam
 RUN sudo usermod --append --groups video $USER_NAME
 

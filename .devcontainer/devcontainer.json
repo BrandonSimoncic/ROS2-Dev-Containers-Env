@@ -6,7 +6,7 @@
       "docker-compose.dev.yml"
     ],
     "service": "dev",
-    "workspaceFolder": "/home/${localEnv:USER}/workspaces/ros2_ws",
+    "workspaceFolder": "/workspaces/workspaces",
     "containerEnv": {
         "DISPLAY": ":0"
     }
