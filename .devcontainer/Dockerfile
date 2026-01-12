@@ -72,6 +72,7 @@ RUN ./install_colcon_plugins.sh
 COPY docker/rosidl_rust_setup.sh /
 RUN ./rosidl_rust_setup.sh
 
+WORKDIR /home/$USER_NAME/workspaces/
 
 RUN sudo rosdep update
 
