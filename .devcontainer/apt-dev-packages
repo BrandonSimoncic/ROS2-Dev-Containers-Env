@@ -8,6 +8,7 @@ ros-$ROS_DISTRO-rqt-graph
 ros-$ROS_DISTRO-rosbag2-storage-mcap
 ros-$ROS_DISTRO-ament-cmake-clang-format
 ros-$ROS_DISTRO-test-msgs
+ros-$ROS_DISTRO-example-interfaces
 
 # debugging (optional)
 gdb
