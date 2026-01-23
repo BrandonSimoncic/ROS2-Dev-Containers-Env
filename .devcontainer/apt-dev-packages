@@ -7,6 +7,7 @@ ros-$ROS_DISTRO-tf-transformations
 ros-$ROS_DISTRO-rqt-graph
 ros-$ROS_DISTRO-rosbag2-storage-mcap
 ros-$ROS_DISTRO-ament-cmake-clang-format
+ros-$ROS_DISTRO-test-msgs
 
 # debugging (optional)
 gdb
@@ -29,7 +30,7 @@ ros-$ROS_DISTRO-joint-state-publisher
 ros-$ROS_DISTRO-joint-state-publisher-gui
 ros-$ROS_DISTRO-robot-state-publisher
 ros-$ROS_DISTRO-rviz2
-ros-$ROS_DISTRO-rosidl-generator-rs
+ros-$ROS_DISTRO-foxglove-bridge
 clang
 vim
 tmux
@@ -37,3 +38,7 @@ screen
 htop
 net-tools
 libclang-dev
+
+# Personal Dev Dependencies
+libspeechd-dev
+speech-dispatcher
